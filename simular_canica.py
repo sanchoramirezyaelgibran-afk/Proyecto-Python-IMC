@@ -20,7 +20,19 @@ def simular_canica(niveles=12):
             contenedor += 1
     return contenedor
 
+def main():
+    """
+    Ejecuta simular_canica 3,000 veces y guarda cada resultado.
 
-# Prueba
-resultado = simular_canica()
-print("La canica cayó en el contenedor:", resultado)
+    Retorna:
+        list: lista con el contenedor final de cada canica.
+    """
+    resultados = []
+    for _ in range(3000):
+        resultados.append(simular_canica())
+    return resultados
+
+
+resultados = main()
+print("Canicas simuladas:", len(resultados))
+print("Primeros 10 resultados:", resultados[:10]) 
