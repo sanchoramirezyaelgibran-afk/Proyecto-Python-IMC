@@ -1,4 +1,5 @@
 import random
+import matplotlib.pyplot as plt
 
 def simular_canica(niveles=12):
     """
@@ -33,6 +34,23 @@ def main():
     return resultados
 
 
+
+def graficar_resultados(datos):
+    """
+    Genera un histograma con los resultados de la simulación.
+
+    Parámetros:
+        datos (list): lista con el contenedor final de cada canica.
+
+    Retorna:
+        None: solo muestra el gráfico en pantalla.
+    """
+    plt.hist(datos, bins=range(14), edgecolor="black")
+    plt.title("Distribución de 3,000 canicas")
+    plt.xlabel("Contenedor")
+    plt.ylabel("Cantidad de canicas")
+    plt.show()
+
+
 resultados = main()
-print("Canicas simuladas:", len(resultados))
-print("Primeros 10 resultados:", resultados[:10]) 
+graficar_resultados(resultados)
